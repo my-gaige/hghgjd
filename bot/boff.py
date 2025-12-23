@@ -11,7 +11,7 @@ from config import TOKEN, WEATHER_API_KEY
 bot = telebot.TeleBot(TOKEN)
 authorized = {}
 
-# ---------- АВТОРИЗАЦИЯ ----------
+# АВТОРИЗАЦИЯ
 @bot.message_handler(commands=['start'])
 def auth_user(message):
     bot.send_message(message.chat.id, "Введите логин:")
@@ -35,7 +35,7 @@ def check_password(message, login):
 def is_auth(message):
     return authorized.get(message.chat.id, False)
 
-# ---------- КОНТАКТЫ ----------
+# КОНТАКТЫ
 @bot.message_handler(commands=['add_contact'])
 def add_contact(message):
     if not is_auth(message):
@@ -76,7 +76,7 @@ def show_contacts(message):
     text = "\n".join([f"{c['name']} — {c['phone']}" for c in contacts])
     bot.send_message(message.chat.id, text)
 
-# ---------- ПОГОДА ----------
+#ПОГОДА
 @bot.message_handler(commands=['weather'])
 def weather(message):
     if not is_auth(message):
@@ -130,8 +130,7 @@ def play_game(message):
         return
     number = random.randint(1, 10)
     bot.send_message(message.chat.id, "Угадай число от 1 до 10")
-    bot.
-    register_next_step_handler(message, check_game, number)
+    bot.register_next_step_handler(message, check_game, number)
 
 def check_game(message, number):
     if message.text.isdigit() and int(message.text) == number:
